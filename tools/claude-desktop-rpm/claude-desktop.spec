@@ -116,6 +116,10 @@ if [ -x %{buildroot}%{appdir}/resources/bin/ccd ]; then
     ln -s ../lib/claude-desktop/resources/bin/ccd %{buildroot}%{_bindir}/ccd
     echo %{_bindir}/ccd >> extra-files
 fi
+# A pixmaps copy of the icon arrived with 6.x; 4.29.0 had none.
+if [ -e %{buildroot}%{_datadir}/pixmaps/claude-desktop.png ]; then
+    echo %{_datadir}/pixmaps/claude-desktop.png >> extra-files
+fi
 
 %files -f extra-files
 %license copyright
