@@ -30,11 +30,11 @@ There is no repository, so updates do not arrive through `dnf upgrade`. Run
 
 ## What is checked
 
-The same chain apt follows. `InRelease` must be validly signed by Anthropic's
-release key, pinned in `claude-desktop-archive-keyring.asc` and in `build.py` by
-fingerprint (`31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`, as published
+The same chain apt follows. `Release` must carry a valid detached signature
+(`Release.gpg`) from Anthropic's release key, pinned in
+`claude-desktop-archive-keyring.asc` and in `build.py` by fingerprint (`31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`, as published
 in the [Linux install docs](https://code.claude.com/docs/en/desktop-linux)).
-`Packages` must match the hash the signed `InRelease` gives for it, and the
+`Packages` must match the hash the signed `Release` gives for it, and the
 `.deb` must match the size and hash `Packages` gives for it. Anything else stops
 the build.
 
