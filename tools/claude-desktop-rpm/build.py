@@ -7,12 +7,12 @@ the way apt would, and runs `rpmbuild` over it in a Fedora container. The
 result is for this machine: the app is proprietary and nothing here grants a
 right to redistribute it, so the RPM is never published anywhere.
 
-The chain of trust is apt's, end to end. `InRelease` must carry a good
-signature from the pinned key; the `Packages` index must match the SHA256 that
-the signed `InRelease` records for it; the .deb must match the SHA256 and size
-that the index records for it. Only the text gpgv prints back as verified is
-read, never the raw clearsigned file, so an unsigned section around the
-signature cannot slip a different hash in.
+The chain of trust is apt's, end to end. `Release` must carry a good detached
+signature (`Release.gpg`) from the pinned key; the `Packages` index must match
+the SHA256 that the signed `Release` records for it; the .deb must match the
+SHA256 and size that the index records for it. The repository stopped
+publishing a clearsigned `InRelease` in December 2026, so the detached pair is
+the only signed index there is.
 
 The build is reproducible: the same .deb gives a bit-identical RPM. The build
 date is the .deb's own, the Fedora image is pinned by digest, and the build
@@ -139,11 +139,15 @@ def check_sha256(data: bytes, expected: str, what: str) -> None:
         raise VerificationError(f"{what}: sha256 {actual}, the signed index says {expected}")
 
 
-def verify_inrelease(inrelease: bytes) -> str:
-    """Check the clearsigned InRelease against the pinned key; return the signed text."""
+def verify_release(release: bytes, signature: bytes) -> str:
+    """Check `Release` against its detached signature and the pinned key; return its text."""
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         keyring = home / "keyring.gpg"
+        release_file = home / "Release"
+        signature_file = home / "Release.gpg"
+        release_file.write_bytes(release)
+        signature_file.write_bytes(signature)
         # gpgv only reads binary keyrings; apt dearmors a signed-by .asc the same way.
         subprocess.run(
             ["gpg", "--homedir", str(home), "--dearmor", "--output", str(keyring), str(KEYRING)],
@@ -159,11 +163,9 @@ def verify_inrelease(inrelease: bytes) -> str:
                 str(keyring),
                 "--status-fd",
                 "2",
-                "--output",
-                "-",
-                "-",
+                str(signature_file),
+                str(release_file),
             ],
-            input=inrelease,
             capture_output=True,
             check=False,  # a bad signature is reported below, with gpgv's status lines
         )
@@ -171,14 +173,16 @@ def verify_inrelease(inrelease: bytes) -> str:
     signers = [line.split()[2] for line in status if line.startswith("[GNUPG:] VALIDSIG ")]
     if result.returncode != 0 or signers != [SIGNING_FINGERPRINT]:
         raise VerificationError(
-            "InRelease is not validly signed by the pinned key:\n" + "\n".join(status)
+            "Release is not validly signed by the pinned key:\n" + "\n".join(status)
         )
-    return result.stdout.decode()
+    return release.decode()
 
 
 def resolve(arch: str, version: str | None) -> DebEntry:
     """The verified index entry for the package to build."""
-    release = verify_inrelease(fetch(f"{REPO}/dists/{SUITE}/InRelease"))
+    release = verify_release(
+        fetch(f"{REPO}/dists/{SUITE}/Release"), fetch(f"{REPO}/dists/{SUITE}/Release.gpg")
+    )
     index_path = f"{COMPONENT}/binary-{DEB_ARCH[arch]}/Packages"
     packages = fetch(f"{REPO}/dists/{SUITE}/{index_path}")
     check_sha256(packages, index_sha256(release, index_path), index_path)

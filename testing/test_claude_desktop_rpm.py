@@ -130,10 +130,84 @@ def test_the_pinned_key_file_is_the_key_anthropic_publishes() -> None:
     assert fingerprints == [build.SIGNING_FINGERPRINT]
 
 
-@pytest.mark.skipif(shutil.which("gpgv") is None, reason="needs gpgv")
-def test_an_unsigned_inrelease_is_refused() -> None:
+needs_gpg = pytest.mark.skipif(
+    shutil.which("gpg") is None or shutil.which("gpgv") is None, reason="needs gpg and gpgv"
+)
+
+
+@pytest.fixture
+def throwaway_key(tmp_path: Path) -> tuple[Path, str]:
+    """A fresh signing key: its gpg home and its fingerprint."""
+    home = tmp_path / "gnupg"
+    home.mkdir(mode=0o700)
+    gpg = ["gpg", "--homedir", str(home), "--batch", "--passphrase", ""]
+    subprocess.run(
+        [*gpg, "--quick-gen-key", "test <test@example.invalid>", "ed25519", "sign"],
+        check=True,
+        capture_output=True,
+    )
+    shown = subprocess.run(
+        [*gpg, "--list-keys", "--with-colons"], check=True, capture_output=True, text=True
+    ).stdout
+    (fingerprint,) = [line.split(":")[9] for line in shown.splitlines() if line.startswith("fpr:")]
+    return home, fingerprint
+
+
+def detached_signature(home: Path, data: bytes) -> bytes:
+    return subprocess.run(
+        ["gpg", "--homedir", str(home), "--batch", "--detach-sign", "--output", "-"],
+        input=data,
+        check=True,
+        capture_output=True,
+    ).stdout
+
+
+@pytest.fixture
+def pinned_throwaway_key(
+    throwaway_key: tuple[Path, str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> Path:
+    """Pin the throwaway key in place of Anthropic's, as the tool would pin theirs."""
+    home, fingerprint = throwaway_key
+    keyring = tmp_path / "pinned.asc"
+    keyring.write_bytes(
+        subprocess.run(
+            ["gpg", "--homedir", str(home), "--armor", "--export", fingerprint],
+            check=True,
+            capture_output=True,
+        ).stdout
+    )
+    monkeypatch.setattr(build, "KEYRING", keyring)
+    monkeypatch.setattr(build, "SIGNING_FINGERPRINT", fingerprint)
+    return home
+
+
+@needs_gpg
+def test_a_release_without_a_signature_is_refused() -> None:
     with pytest.raises(build.VerificationError, match="not validly signed"):
-        build.verify_inrelease(RELEASE.encode())
+        build.verify_release(RELEASE.encode(), b"")
+
+
+@needs_gpg
+def test_a_release_signed_by_another_key_is_refused(throwaway_key: tuple[Path, str]) -> None:
+    home, _ = throwaway_key
+    release = RELEASE.encode()
+    with pytest.raises(build.VerificationError, match="not validly signed"):
+        build.verify_release(release, detached_signature(home, release))
+
+
+@needs_gpg
+def test_a_release_signed_by_the_pinned_key_is_read(pinned_throwaway_key: Path) -> None:
+    release = RELEASE.encode()
+    signature = detached_signature(pinned_throwaway_key, release)
+    assert build.verify_release(release, signature) == RELEASE
+
+
+@needs_gpg
+def test_a_release_altered_after_signing_is_refused(pinned_throwaway_key: Path) -> None:
+    signature = detached_signature(pinned_throwaway_key, RELEASE.encode())
+    altered = RELEASE.replace("1111", "9999").encode()
+    with pytest.raises(build.VerificationError, match="not validly signed"):
+        build.verify_release(altered, signature)
 
 
 def ar_member(name: bytes, mtime: int, data: bytes) -> bytes:
