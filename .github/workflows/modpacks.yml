@@ -1,0 +1,88 @@
+# Builds each packwiz pack under modpacks/ into a Modrinth `.mrpack` and, on
+# main, publishes it as the only asset of a per-pack release with a fixed tag.
+#
+# The point is one URL that never changes. ATLauncher has no command-line
+# import and cannot follow a packwiz pack, but its *Import -> URL* takes an
+# `.mrpack` link, so this link always gives the current pack:
+#
+#   https://github.com/RonnyPfannschmidt/homelab-images/releases/download/modpack-<name>/<name>.mrpack
+#
+# On a pull request the export still runs, so a pack that packwiz cannot export
+# fails before it reaches main; nothing is published.
+
+name: modpacks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - modpacks/**
+      - .github/workflows/modpacks.yml
+  pull_request:
+    paths:
+      - modpacks/**
+      - .github/workflows/modpacks.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: modpacks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # packwiz has no tagged releases; pinned to a commit so an upstream change to
+  # the export cannot alter a published pack without a diff here.
+  PACKWIZ_REF: 170b22d785959dda5876b54b7f16e1b807a57fb6
+
+jobs:
+  export:
+    name: export and publish
+    runs-on: ubuntu-26.04
+    permissions:
+      # `gh release` on main. A pull request gets a read-only token whatever
+      # this says, and the publish step does not run there anyway.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install packwiz
+        run: go install "github.com/packwiz/packwiz@${PACKWIZ_REF}"
+
+      - name: Export every pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for pack in modpacks/*/pack; do
+            name=$(basename "$(dirname "$pack")")
+            (cd "$pack" && "$(go env GOPATH)/bin/packwiz" modrinth export -o "$RUNNER_TEMP/out/$name.mrpack")
+            unzip -l "$RUNNER_TEMP/out/$name.mrpack"
+          done
+
+      - name: Publish to the fixed release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for file in "$RUNNER_TEMP"/out/*.mrpack; do
+            name=$(basename "$file" .mrpack)
+            tag="modpack-$name"
+            # Recreated rather than re-uploaded, so the tag follows the commit
+            # the pack was built from. Prerelease keeps it from being marked
+            # the repository's latest release.
+            gh release delete "$tag" --cleanup-tag --yes || true
+            gh release create "$tag" "$file" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "Modpack: $name" \
+              --notes "Built from ${GITHUB_SHA} (modpacks/$name/). Import in ATLauncher or Prism with this URL: https://github.com/${GH_REPO}/releases/download/$tag/$name.mrpack"
+          done
