@@ -1,0 +1,13 @@
+name = "Simians Pack: Alien Evo Addon"
+filename = "simianspack1.1.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/5RbAv5Tw/versions/4FnGTKYY/simianspack1.1.4.jar"
+hash-format = "sha512"
+hash = "88ea6260ca389214c3d193c72996ca64e78339dd3dcf4f4db8cf90ae75b0d916ab542170c158cda81e4c190959655ecf026069cf18fedcf7b81d2c436014a991"
+
+[update]
+[update.modrinth]
+mod-id = "5RbAv5Tw"
+version = "4FnGTKYY"

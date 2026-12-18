@@ -1,0 +1,13 @@
+name = "NightlitEvo Addonpack"
+filename = "NightlitEvo_update_1.3.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/M5Md8AaS/versions/iSAjFpKY/NightlitEvo_update_1.3.4.jar"
+hash-format = "sha512"
+hash = "607127cbc83b1a4c1d709f6ee5cd2b05f0192eb3e522ec2b28d0a4d5fb2c8772b760d0499aad16649877cdab70a0101467af166ad10f9b64e38baead32c10e64"
+
+[update]
+[update.modrinth]
+mod-id = "M5Md8AaS"
+version = "iSAjFpKY"

@@ -1,0 +1,13 @@
+name = "Sym's Armored Industries"
+filename = "sym-industries-1.0.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/X3IrezTg/versions/4gkLu4P2/sym-industries-1.0.6.jar"
+hash-format = "sha512"
+hash = "6793bcba9aef18464d61d68c2c0c770fed88c7cefb7d8eeea3e9cf59a0f9b9d9af1e2e21c8346b93cca9f0ef96eae1239dfed51f8e842992164c09ea3d527eab"
+
+[update]
+[update.modrinth]
+mod-id = "X3IrezTg"
+version = "4gkLu4P2"

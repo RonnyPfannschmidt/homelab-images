@@ -1,0 +1,13 @@
+name = "Reborn_Heroes"
+filename = "rh-1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ldROYwIq/versions/712jEozE/rh-1.1.0.jar"
+hash-format = "sha512"
+hash = "c9e62b1dbe5dc5a9fd57f7309c8ffc39c1f2bff738b1b9b5631b05bdf095087aaf7a919fb50cf8f06de22adfbd2bc1a5869e7371f3844eb1463622147a049382"
+
+[update]
+[update.modrinth]
+mod-id = "ldROYwIq"
+version = "712jEozE"

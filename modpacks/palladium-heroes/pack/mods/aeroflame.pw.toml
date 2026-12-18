@@ -1,0 +1,13 @@
+name = "AeroFlame"
+filename = "AeroFlame-Fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RAROTupU/versions/rVMF5h9o/AeroFlame-Fabric.jar"
+hash-format = "sha512"
+hash = "716f9ec5bd7899b2d7ac6695c5ddbd7c580b67037bb49de7162064cb738a9f44fda2667c9ab6b32d20c1a91e390f40c855bc706fea00bb31419fb65b7269eb06"
+
+[update]
+[update.modrinth]
+mod-id = "RAROTupU"
+version = "rVMF5h9o"

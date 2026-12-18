@@ -18,6 +18,7 @@ rather than re-written here.
 | `apps/` | one directory per application image — ordinary containers, not bootable ones, built for amd64 and arm64 and joined into one manifest list |
 | `olares-apps/` | Helm charts, one per app; upstream charts imported and configured where one exists. The directory keeps its name until the Olares box is reinstalled; see below |
 | `tools/` | operator tools that are not images: one directory each, self-contained, documented beside the code |
+| `modpacks/` | Minecraft client modpacks as packwiz packs, one directory each, documented beside the pack |
 | `testing/` | chart render checks, and a `kind`-based rehearsal of the real deployment |
 | `trust/` | the cosign verification keys every image carries, and the `policy.json` generated from them |
 

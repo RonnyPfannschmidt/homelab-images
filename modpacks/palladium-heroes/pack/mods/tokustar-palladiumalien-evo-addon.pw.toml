@@ -1,0 +1,13 @@
+name = "To'kustar Palladium/Alien Evo Addon"
+filename = "stretchakln-tokustar.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/W8pRDdMK/versions/zWg39lqz/stretchakln-tokustar.jar"
+hash-format = "sha512"
+hash = "2beb9ea951177d975c2ec17f28554f76e0f7048ef19a17a6be401a38d4279794364db2304c28f9736c4b001b41f163f1fc8d03618f663c349f950d05a77c31ee"
+
+[update]
+[update.modrinth]
+mod-id = "W8pRDdMK"
+version = "zWg39lqz"

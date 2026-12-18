@@ -1,0 +1,13 @@
+name = "The Five Project (Alien Evo Addon)"
+filename = "the_five_project_fabric_1.1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/DTgFEvuO/versions/pqLuEbNE/the_five_project_fabric_1.1.0.jar"
+hash-format = "sha512"
+hash = "94436234835717f670f245312922a53cdb068c1535010d1833e003df033c2eadecf37e6d528fe9b9d4d66abf9da5888aca7446d64b2550d5c0bb8a44d6d203b5"
+
+[update]
+[update.modrinth]
+mod-id = "DTgFEvuO"
+version = "pqLuEbNE"

@@ -1,0 +1,13 @@
+name = "FSang18's Mighty Morphin'"
+filename = "FSang18's Mighty Morphin' v1.6.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/l1nZC50H/versions/NqKjYeZk/FSang18%27s%20Mighty%20Morphin%27%20v1.6.1.jar"
+hash-format = "sha512"
+hash = "afe328cd594ae2ecc3c283c529db1cb9f76e7bf64b8cb8e115d293b479d99dea833da4ee69063463611c9748a71c442c2ad7dc200254e868c53abec760386b7d"
+
+[update]
+[update.modrinth]
+mod-id = "l1nZC50H"
+version = "NqKjYeZk"

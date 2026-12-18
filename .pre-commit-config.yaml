@@ -27,6 +27,7 @@ exclude: |
   (?x)^(
     olares-apps/[^/]+/files/.*
     |olares-apps/[^/]+/charts/.*
+    |modpacks/[^/]+/pack/.*
     |trust/keys/.*\.pub
   )$
 

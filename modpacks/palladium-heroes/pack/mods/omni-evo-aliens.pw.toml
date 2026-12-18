@@ -1,0 +1,13 @@
+name = "Omni-Evo: Aliens (Alienevo Addon)"
+filename = "omni_evo_aliens-1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3FqmsBUy/versions/fLNkVr2A/omni_evo_aliens-1.0.1.jar"
+hash-format = "sha512"
+hash = "6398645fd5649840113c028f164c369c412eec33f56b7312898ce32e598b3d6efa2408d9f6eed760c8d8945b788354b453fe865d095a5a0a0afcb26de9aad05b"
+
+[update]
+[update.modrinth]
+mod-id = "3FqmsBUy"
+version = "fLNkVr2A"

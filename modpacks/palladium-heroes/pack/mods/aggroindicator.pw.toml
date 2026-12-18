@@ -1,0 +1,13 @@
+name = "Aggro Indicator"
+filename = "aggroindicator-1.1.5+fabric1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RpUNthCL/versions/ay0zBxKj/aggroindicator-1.1.5%2Bfabric1.20.1.jar"
+hash-format = "sha512"
+hash = "d5eb46bdc3a95f955cacf773b1aa462bcc2975126ad6ef787f83418dc5669926833d5c1a1a44224b5a690e0c8652b6a7d65813a044ac458ce8a4caeb1100cabd"
+
+[update]
+[update.modrinth]
+mod-id = "RpUNthCL"
+version = "ay0zBxKj"

@@ -1,0 +1,67 @@
+# Palladium Heroes
+
+A single-player superhero pack for Minecraft **1.20.1 on Fabric**, written as a
+[packwiz](https://packwiz.infra.link/) pack in `pack/`. It replaces the
+*Official HeroPack-Verse SuperHeroes Server* pack, which is stuck on 1.7.10
+because the mod it is built on, Fisk's Superheroes, has never been released
+for anything newer.
+
+## Where it comes from
+
+SymbioteSpidey wrote the HeroPacks behind HeroPack-Verse. Since then he has
+moved to [Palladium](https://modrinth.com/mod/threetag-palladium), and his
+[Palladium SuperHeroes Server](https://modrinth.com/modpack/palladium-superheroes-server)
+pack is the successor. This pack starts from that pack's version **2.2.6**
+(2026-12-17), so it inherits a mod set the upstream author has run together.
+
+Every Modrinth file that 2.2.6 lists is pinned here to the same version, with
+these changes:
+
+| | |
+|---|---|
+| removed | `bisect-mod` (a hosting advert), `lmft` (server-only) |
+| added | [FSang18's Heroes](https://modrinth.com/mod/fsang18s-heropack) 10.1.1 |
+| re-sourced | 2.2.6 bundles 19 jars inside the `.mrpack` instead of linking them. Where Modrinth has the same mod for Fabric 1.20.1, it is linked here: GeckoLib 4.8.4, TerraBlender 3.0.1.10, Clumps 12.0.0.4, Keybind Fix 1.0.0, Omni Extras 1.0.7.3 (exact versions), plus Let's Do API 1.2.14 (upstream bundles 1.2.15), Naturalist 5.0pre4 (pre5), Simian's Pack 1.1.4 (1.1.5-hotfix), Doggy Talents Next 1.18.32 (1.18.46) and When Dungeons Arise 2.1.57 (2.1.58) |
+| dropped | the bundled jars with no Fabric 1.20.1 release on Modrinth: SecurityCraft, Sky Villages, MrCrayfish's Refurbished Furniture and Framework, Female Plastic Surgery, XL Packets, Osmosian Evolution, Pinnacle of Evolution 3.2, and the DTN Community Skin Expansion |
+| not carried | upstream's `config/` overrides (14 MB), `options.txt` and `servers.dat`. Every mod runs on its own defaults |
+
+Every mod is marked `side = "both"`. In single player, the world runs inside
+the client, so the world-generation mods that upstream ships server-only (the
+YUNG's structures, Dungeons Arise Seven Seas) have to be installed on the client.
+
+## Install it
+
+**Prism Launcher, one-off.** Build an `.mrpack` and import it in *Add Instance
+→ Import*:
+
+```sh
+cd modpacks/palladium-heroes/pack
+packwiz modrinth export   # writes Palladium Heroes-1.0.0.mrpack
+```
+
+**Prism Launcher, tracking this repository.** Create a Fabric 1.20.1 instance
+with loader 0.16.14, drop
+[packwiz-installer-bootstrap.jar](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
+into the instance's `.minecraft/`, and set the instance's pre-launch command to:
+
+```sh
+"$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/RonnyPfannschmidt/homelab-images/main/modpacks/palladium-heroes/pack/pack.toml
+```
+
+The instance then follows `main` on every launch.
+
+Give the game at least 6 GB of RAM. It runs about 145 mods.
+
+## Changing it
+
+`packwiz` owns the formatting of `pack/`. Edit through it, then `packwiz
+refresh`; pre-commit's whitespace fixers are excluded from the tree, and
+`testing/test_modpacks.py` checks that the recorded hashes still match.
+
+## What has been checked
+
+- Every mod's `fabric.mod.json` `depends` entry is satisfied by another mod in
+  the pack, including mods nested inside other jars.
+- The pack has **not** been started. Whether it loads, and whether FSang18's
+  Heroes (built for an older Palladium than 4.5.10) behaves, still has to be
+  tried on a real client.
