@@ -44,7 +44,7 @@ command-line import.
 To build one locally instead: `cd pack && packwiz modrinth export`.
 
 **Prism Launcher, tracking this repository.** Create a Fabric 1.20.1 instance
-with loader 0.16.14, drop
+with loader 0.19.5, drop
 [packwiz-installer-bootstrap.jar](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
 into the instance's `.minecraft/`, and set the instance's pre-launch command to:
 
@@ -66,6 +66,11 @@ refresh`; pre-commit's whitespace fixers are excluded from the tree, and
 
 - Every mod's `fabric.mod.json` `depends` entry is satisfied by another mod in
   the pack, including mods nested inside other jars.
-- The pack has **not** been started. Whether it loads, and whether FSang18's
+- Fabric Loader is 0.19.5 because JEI 15.75.0.244 requires at least 0.19.4.
+  TaCZ Refabricated and SimpleBedrockModel need 0.17.2, and Palladium and
+  Foi1y's Lanterns need 0.18.2. The first ATLauncher launch on 0.16.14 stopped
+  with "Incompatible mods found!" (2026-12-18). The earlier check above
+  compared mod ids, not the loader's version range.
+- The pack has **not** been started past that loader check. Whether it loads, and whether FSang18's
   Heroes (built for an older Palladium than 4.5.10) behaves, still has to be
   tried on a real client.
