@@ -20,7 +20,7 @@ these changes:
 | | |
 |---|---|
 | removed | `bisect-mod` (a hosting advert), `lmft` (server-only) |
-| added | [FSang18's Heroes](https://modrinth.com/mod/fsang18s-heropack) 10.1.1 |
+| added | [FSang18's Heroes](https://modrinth.com/mod/fsang18s-heropack) 12.5.8, as a Palladium addon pack under `addonpacks/` rather than a mod: since 12.x it is published for Forge only, but the jar holds no code, and Palladium's own addon pack loader reads it on Fabric. The last Fabric build, 10.1.1, crashes Palladium 4.5.10 at startup, because its wizard villager trades write item NBT as a string where Palladium expects a JSON object |
 | re-sourced | 2.2.6 bundles 19 jars inside the `.mrpack` instead of linking them. Where Modrinth has the same mod for Fabric 1.20.1, it is linked here: GeckoLib 4.8.4, TerraBlender 3.0.1.10, Clumps 12.0.0.4, Keybind Fix 1.0.0, Omni Extras 1.0.7.3 (exact versions), plus Let's Do API 1.2.14 (upstream bundles 1.2.15), Naturalist 5.0pre4 (pre5), Simian's Pack 1.1.4 (1.1.5-hotfix), Doggy Talents Next 1.18.32 (1.18.46) and When Dungeons Arise 2.1.57 (2.1.58) |
 | dropped | the bundled jars with no Fabric 1.20.1 release on Modrinth: SecurityCraft, Sky Villages, MrCrayfish's Refurbished Furniture and Framework, Female Plastic Surgery, XL Packets, Osmosian Evolution, Pinnacle of Evolution 3.2, and the DTN Community Skin Expansion |
 | not carried | upstream's `config/` overrides (14 MB), `options.txt` and `servers.dat`. Every mod runs on its own defaults |
@@ -44,7 +44,7 @@ command-line import.
 To build one locally instead: `cd pack && packwiz modrinth export`.
 
 **Prism Launcher, tracking this repository.** Create a Fabric 1.20.1 instance
-with loader 0.16.14, drop
+with loader 0.19.5, drop
 [packwiz-installer-bootstrap.jar](https://github.com/packwiz/packwiz-installer-bootstrap/releases)
 into the instance's `.minecraft/`, and set the instance's pre-launch command to:
 
@@ -66,6 +66,12 @@ refresh`; pre-commit's whitespace fixers are excluded from the tree, and
 
 - Every mod's `fabric.mod.json` `depends` entry is satisfied by another mod in
   the pack, including mods nested inside other jars.
-- The pack has **not** been started. Whether it loads, and whether FSang18's
-  Heroes (built for an older Palladium than 4.5.10) behaves, still has to be
-  tried on a real client.
+- Fabric Loader is 0.19.5 because JEI 15.75.0.244 requires at least 0.19.4.
+  TaCZ Refabricated and SimpleBedrockModel need 0.17.2, and Palladium and
+  Foi1y's Lanterns need 0.18.2. The first ATLauncher launch on 0.16.14 stopped
+  with "Incompatible mods found!" (2026-12-18). The earlier check above
+  compared mod ids, not the loader's version range.
+- Started on ATLauncher 3.4.40.4 in the Olares Steam Headless app
+  (2026-12-18): it reaches the title screen and loads a world. Some of FSang18's
+  12.5.8 KubeJS scripts use Forge-only events, so a few of its powers may not
+  work on Fabric. None of them were tried in game.

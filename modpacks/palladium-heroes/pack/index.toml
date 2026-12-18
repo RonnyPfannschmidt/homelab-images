@@ -1,6 +1,11 @@
 hash-format = "sha256"
 
 [[files]]
+file = "addonpacks/fsang18s-heropack.pw.toml"
+hash = "62f9d0bc0304f8ef4c44c5b830c2b0d660666e481a107437cbb73361f3730ff4"
+metafile = true
+
+[[files]]
 file = "mods/ad-astra.pw.toml"
 hash = "ff4b1002e2ca246ab15c2d9889832e873e49cb05fe9916f3282f92bd53294ca8"
 metafile = true
@@ -213,11 +218,6 @@ metafile = true
 [[files]]
 file = "mods/forge-config-api-port.pw.toml"
 hash = "adea09f1e1b05da68cf7407992a9391b15985acf5465a888e54ae076dbd543ab"
-metafile = true
-
-[[files]]
-file = "mods/fsang18s-heropack.pw.toml"
-hash = "41d508fd3fbd0dc4ae2a6b089f2bf215c63e1b78f6f77e22c009f80cfcf2f095"
 metafile = true
 
 [[files]]

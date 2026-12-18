@@ -1,0 +1,13 @@
+name = "FSang18's Heroes"
+filename = "FSang18's Heroes v12.5.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/nwqZcj5e/versions/N6iOtmnO/FSang18%27s%20Heroes%20v12.5.8.jar"
+hash-format = "sha512"
+hash = "45763c70afc924dbea025b5201657414a65dd6e209981676b4afbd73cd6431838bd2577e087d4afad64b87b1dc12bfb44bce1e1766555b952e69e068a2e48f25"
+
+[update]
+[update.modrinth]
+mod-id = "nwqZcj5e"
+version = "N6iOtmnO"
