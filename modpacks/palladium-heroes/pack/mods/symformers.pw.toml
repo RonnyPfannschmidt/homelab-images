@@ -1,0 +1,13 @@
+name = "Symformers"
+filename = "symformers-1.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ONTUdwXz/versions/b9cbUN7c/symformers-1.0.4.jar"
+hash-format = "sha512"
+hash = "8d225eda9c5e5723cd4b53daf901400768df9f1785e35bd30265fd8486ecfa455cd4a4975db8cdebb2f8a7713b8d94f8abd4531e04a053cc3c543bc803eccab5"
+
+[update]
+[update.modrinth]
+mod-id = "ONTUdwXz"
+version = "b9cbUN7c"

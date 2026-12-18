@@ -1,0 +1,13 @@
+name = "Omni Extras: An Alien Evo Addonpack"
+filename = "omni-extras(1.0.7.3).jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/FwDihxZA/versions/VU8gHmMj/omni-extras%281.0.7.3%29.jar"
+hash-format = "sha512"
+hash = "191d0075c921797de7c70bbfa889c272d6cf3e88933676c02399b40edcdcaeae7e046704b58e4dee9f6c28d29978a39ac4aa8d92a633d1f36a3e461f7ea0c3a7"
+
+[update]
+[update.modrinth]
+mod-id = "FwDihxZA"
+version = "VU8gHmMj"

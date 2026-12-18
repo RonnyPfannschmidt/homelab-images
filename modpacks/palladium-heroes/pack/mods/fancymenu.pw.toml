@@ -1,0 +1,13 @@
+name = "FancyMenu"
+filename = "fancymenu_fabric_3.9.12_MC_1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Wq5SjeWM/versions/woFSEBEk/fancymenu_fabric_3.9.12_MC_1.20.1.jar"
+hash-format = "sha512"
+hash = "a3836bc8ee349ff694210a8c3ead51341c70828df7f7f01e4eb8145ee9fb0a781f38c990cc782b16026cb6cc9e5bfa06880724d3f722d28035ace9cb41e32570"
+
+[update]
+[update.modrinth]
+mod-id = "Wq5SjeWM"
+version = "woFSEBEk"

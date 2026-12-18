@@ -1,0 +1,13 @@
+name = "CorgiLib"
+filename = "Corgilib-Fabric-1.20.1-4.0.3.5.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ziOp6EO8/versions/gDovBlgh/Corgilib-Fabric-1.20.1-4.0.3.5.jar"
+hash-format = "sha512"
+hash = "a5bd63ae94df9b94ed6d2754aabcb210371ae2a051e0af2d28bf5e3211d1b54e62b6614c89f52e662b6a4fae231b1f0bc0afd50854bdb28cf7a7833eeffa6696"
+
+[update]
+[update.modrinth]
+mod-id = "ziOp6EO8"
+version = "gDovBlgh"

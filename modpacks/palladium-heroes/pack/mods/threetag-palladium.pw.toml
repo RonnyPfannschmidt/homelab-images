@@ -1,0 +1,13 @@
+name = "Palladium"
+filename = "palladium-4.5.10+1.20.1-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/lt2zd42r/versions/naFdzsle/palladium-4.5.10%2B1.20.1-fabric.jar"
+hash-format = "sha512"
+hash = "ce947eab1db59c9ae53f4c9f37299415bcc8146b9578ebfa885a041a43fa8061011c474a91361ee4f48844f57b36264a156f888642fcb8b4806733152f558d81"
+
+[update]
+[update.modrinth]
+mod-id = "lt2zd42r"
+version = "naFdzsle"

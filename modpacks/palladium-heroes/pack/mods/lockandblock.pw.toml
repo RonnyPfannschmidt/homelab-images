@@ -1,0 +1,13 @@
+name = "Lock & Block Security"
+filename = "LockAndBlock-0.10.1+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/CoXJchqF/versions/pyMGYGrW/LockAndBlock-0.10.1%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "45ad4dc05cc3e61d08cd1021fa770853fcce733776195a32b65b1373e9cf383d7816dac30dcd32b7c14138f978873757f44f710d9d873cb08008dec55f6616a9"
+
+[update]
+[update.modrinth]
+mod-id = "CoXJchqF"
+version = "pyMGYGrW"

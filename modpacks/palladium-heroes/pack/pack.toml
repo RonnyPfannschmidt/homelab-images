@@ -1,0 +1,13 @@
+name = "Palladium Heroes"
+author = "Ronny Pfannschmidt"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "b09cbe5b91d5ec9bf743a66d7a5f71c0ecd0050f1af952b50ed3346581742ebc"
+
+[versions]
+fabric = "0.16.14"
+minecraft = "1.20.1"

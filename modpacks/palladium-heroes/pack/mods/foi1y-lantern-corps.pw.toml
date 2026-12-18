@@ -1,0 +1,13 @@
+name = "Foi1ys Lantern Corps"
+filename = "foi1ys_lanterns-0.5.2-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/z4qKvISN/versions/GKB7GmJN/foi1ys_lanterns-0.5.2-fabric.jar"
+hash-format = "sha512"
+hash = "478840b95746f2b40d0ebad095a1c9fc60e810160f6e97a970c4d6ed0391a6d48d572e5f1d0e29c21fb6e81f42e89e67913bb4cb64eb66585dadbd8756080ef2"
+
+[update]
+[update.modrinth]
+mod-id = "z4qKvISN"
+version = "GKB7GmJN"

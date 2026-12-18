@@ -1,0 +1,13 @@
+name = "Fangs Of The Night - Alien Evo Addon"
+filename = "fangs-of-the-night(1.1.2).jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/4aqS5Vi4/versions/JfQDiSrK/fangs-of-the-night%281.1.2%29.jar"
+hash-format = "sha512"
+hash = "0591d7d3ca1b8a53f50cf07d21dc0ccb9ac4830c4af3eeaef3ff07f507c7cfc7e6dd69e103872315fe4a377de7c4b76ca5c60225abe5809de2fb032562eeda92"
+
+[update]
+[update.modrinth]
+mod-id = "4aqS5Vi4"
+version = "JfQDiSrK"

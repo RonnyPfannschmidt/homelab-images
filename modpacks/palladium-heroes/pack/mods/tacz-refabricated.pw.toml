@@ -1,0 +1,13 @@
+name = "TaCZ: Refabricated"
+filename = "tacz-refabricated-1.0.2-forge1.2.0-hotfix2+mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/1j76DVHU/versions/LlLnMHGP/tacz-refabricated-1.0.2-forge1.2.0-hotfix2%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "acdc6b82e0116902ea32998ed5a4e1774f25b2e6c64877346aa619f1643251d1efc232a9479ad1eed0f630154be7b9f41640576c3f7dc8371f8c72bf6397b08f"
+
+[update]
+[update.modrinth]
+mod-id = "1j76DVHU"
+version = "LlLnMHGP"

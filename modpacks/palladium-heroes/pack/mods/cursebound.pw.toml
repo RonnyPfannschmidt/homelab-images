@@ -1,0 +1,13 @@
+name = "Cursebound"
+filename = "Cursebound V4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8lizNWwK/versions/1ZqJGsUJ/Cursebound%20V4.0.jar"
+hash-format = "sha512"
+hash = "47f8f5db4418db7cfb0ed97a5fd60a97aee69a954e40855027ab0ba1c5b5a5e75c0ef883297ea1b86bc395ab19402ee4501ee40687fd65d2a9b042443c3ceb5f"
+
+[update]
+[update.modrinth]
+mod-id = "8lizNWwK"
+version = "1ZqJGsUJ"

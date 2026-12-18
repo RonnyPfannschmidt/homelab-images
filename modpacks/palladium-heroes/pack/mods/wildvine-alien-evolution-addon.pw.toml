@@ -1,0 +1,13 @@
+name = "Wildvine: Alien Evolution Addon"
+filename = "Wildvine(1.0.3).jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/GjlanGXD/versions/eJFk7Tci/Wildvine%281.0.3%29.jar"
+hash-format = "sha512"
+hash = "bd40111e7d9367f7e32d4943961dccf78e3b56d43775988f964f98728c5ca226a1f97d1f0f265062b611a92f5110e5bd17014aaaf50efe315da6cfbc632d0501"
+
+[update]
+[update.modrinth]
+mod-id = "GjlanGXD"
+version = "eJFk7Tci"
