@@ -31,13 +31,17 @@ YUNG's structures, Dungeons Arise Seven Seas) have to be installed on the client
 
 ## Install it
 
-**Prism Launcher, one-off.** Build an `.mrpack` and import it in *Add Instance
-→ Import*:
+**ATLauncher or Prism Launcher, from GitHub.** Every change on `main` is
+exported by `.github/workflows/modpacks.yml` to one fixed URL:
 
-```sh
-cd modpacks/palladium-heroes/pack
-packwiz modrinth export   # writes Palladium Heroes-1.0.0.mrpack
-```
+    https://github.com/RonnyPfannschmidt/homelab-images/releases/download/modpack-palladium-heroes/palladium-heroes.mrpack
+
+In ATLauncher that is *Instances → Import → URL*; in Prism, *Add Instance →
+Import*. Neither launcher updates an imported `.mrpack` in place: to update,
+import again as a new instance and move `saves/` across. ATLauncher has no
+command-line import.
+
+To build one locally instead: `cd pack && packwiz modrinth export`.
 
 **Prism Launcher, tracking this repository.** Create a Fabric 1.20.1 instance
 with loader 0.16.14, drop
