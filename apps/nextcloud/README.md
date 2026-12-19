@@ -1,6 +1,6 @@
 # nextcloud
 
-Nextcloud 34.0.6 with the 9 apps the homeserver serves, baked in and pinned.
+Nextcloud 34.0.7 with the 9 apps the homeserver serves, baked in and pinned.
 
 `ghcr.io/ronnypfannschmidt/nextcloud:sha-<commit>` — amd64 and arm64 in one
 manifest list. Pin a deployment to a `sha-` tag; `latest` moves.
@@ -27,6 +27,13 @@ An app moves when someone moves it:
 ./pin_apps.py --set calendar=6.2.3   # repin one, rewriting apps.lock
 ./pin_apps.py --check                # re-download every pin, verify every hash
 ```
+
+`./pin_apps.py --channel` asks whether the pinned major is still what upstream's
+`production-apache` tag serves; CI runs it beside `--verify`. When production
+has moved on and the instance is held back on purpose, [channel-hold](channel-hold)
+names the held major and the reason, and `--channel` passes with it printed.
+The hold fails again once the base moves past it, so it is deleted with the
+commit that moves the major.
 
 The build reads `apps.lock` and nothing else; nothing here resolves a version
 for you. CI runs exactly one of these, `--verify`, and it writes nothing: it
