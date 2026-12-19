@@ -1,0 +1,8 @@
+# A deliberate hold on a major that upstream's production channel has left.
+# `pin_apps.py --channel` passes while `major` is the major the Containerfile
+# pins, and prints the reason; it fails again once the pin moves past it, so a
+# forgotten hold cannot outlive the major it holds. Delete this file with the
+# commit that moves the base to the held-back major.
+major: 34
+since: 2026-12-19
+reason: 35 paused since 2026-09-19 over stability on a live instance; the move to 35 is being prepared, not chased
