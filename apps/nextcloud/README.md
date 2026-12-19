@@ -1,6 +1,6 @@
 # nextcloud
 
-Nextcloud 34.0.7 with the 9 apps the homeserver serves, baked in and pinned.
+Nextcloud 35.0.4 with the 9 apps the homeserver serves, baked in and pinned.
 
 `ghcr.io/ronnypfannschmidt/nextcloud:sha-<commit>` — amd64 and arm64 in one
 manifest list. Pin a deployment to a `sha-` tag; `latest` moves.
@@ -16,7 +16,7 @@ Nothing here resolves at build time:
 - the **base image by digest**, not by tag, in the
   [Containerfile](Containerfile) — the tag will move under it;
 - every **app by version and sha256**, in [apps.lock](apps.lock), at a
-  release the Nextcloud 34 feed offers, minus the fifteen two review passes
+  release the Nextcloud 35 feed offers, minus the fifteen two review passes
   dropped — `apps.lock`'s own header says which and why.
 
 An app moves when someone moves it:

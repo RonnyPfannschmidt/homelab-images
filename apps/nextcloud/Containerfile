@@ -12,11 +12,13 @@
 # the multi-arch index, so amd64 and arm64 both resolve from the one line.
 #
 # One major at a time, because Nextcloud's own `$OC_VersionCanBeUpgradedFrom`
-# in version.php lists exactly the previous major and itself: 34 accepts 33.0
-# and 34.0 and nothing else. The homeserver migrated to 33 on 2026-09-19, which
-# is what makes this bump legal - it could not have been done in one step from
-# the 32 it was on that morning.
-FROM docker.io/library/nextcloud:34.0.7-apache@sha256:36d602920e7bea51b323869acfd1ea0293d9813b15496eab8ccbcb5ff21ae441
+# in version.php lists exactly the previous major and itself: 35 accepts 34.0
+# and 35.0 and nothing else, and upstream wants the latest 34 point release
+# first. The homeserver has to run 34.0.7 before this image starts on it.
+#
+# 35.0.4 is what upstream's `production-apache` tag resolved to on 2026-12-19,
+# the same index digest as below.
+FROM docker.io/library/nextcloud:35.0.4-apache@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
 
 # exiftool and ffmpeg are what `memories` needs and the base has neither;
 # go-vod it ships itself, per-architecture, inside the app tarball.
