@@ -33,6 +33,7 @@ from typing import Any
 
 HERE = Path(__file__).parent
 LOCK = HERE / "apps.lock"
+HOLD = HERE / "channel-hold"
 CONTAINERFILE = HERE / "Containerfile"
 
 #: The app store indexes by platform, so the feed to ask depends on the base
@@ -311,6 +312,18 @@ def cmd_verify(pins: list[Pin]) -> int:
     return 1
 
 
+def read_hold() -> dict[str, str]:
+    """The channel hold's fields, or nothing when there is no hold."""
+    if not HOLD.exists():
+        return {}
+    fields = {}
+    for line in HOLD.read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            key, _, value = line.partition(":")
+            fields[key.strip()] = value.strip()
+    return fields
+
+
 def cmd_channel() -> int:
     """Is the major this image pins still the one upstream calls production.
 
@@ -329,14 +342,25 @@ def cmd_channel() -> int:
     print(f"pinned      {pinned}")
     print(f"production  {upstream}  (docker.io/{REPO}:{PRODUCTION_TAG})")
 
+    hold = read_hold()
     if pinned_major == upstream_major:
         print(f"\nBoth on major {pinned_major}; the cap in renovate.json still fits.")
+        if hold:
+            print(f"{HOLD.name} holds major {hold.get('major')} and is now stale; delete it.")
+            return 1
+        return 0
+
+    if hold.get("major") == pinned_major:
+        print(
+            f"\nHeld on {pinned_major} since {hold.get('since', '?')}, "
+            f"{HOLD.name}: {hold.get('reason', 'no reason given')}"
+        )
         return 0
 
     detail = (
         f"production now serves {upstream}; the image pins {pinned}. Raise the "
         f"nextcloud cap in renovate.json to <{int(upstream_major) + 1} and move "
-        f"the base, or hold deliberately and say why here."
+        f"the base, or hold deliberately and say why in {HOLD.name}."
     )
     print(f"\n{detail}")
     if os.environ.get("GITHUB_ACTIONS"):

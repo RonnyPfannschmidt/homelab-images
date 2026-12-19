@@ -28,6 +28,13 @@ An app moves when someone moves it:
 ./pin_apps.py --check                # re-download every pin, verify every hash
 ```
 
+`./pin_apps.py --channel` asks whether the pinned major is still what upstream's
+`production-apache` tag serves; CI runs it beside `--verify`. When production
+has moved on and the instance is held back on purpose, [channel-hold](channel-hold)
+names the held major and the reason, and `--channel` passes with it printed.
+The hold fails again once the base moves past it, so it is deleted with the
+commit that moves the major.
+
 The build reads `apps.lock` and nothing else; nothing here resolves a version
 for you. CI runs exactly one of these, `--verify`, and it writes nothing: it
 asks the app store whether every pinned version is still offered for the
