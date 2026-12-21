@@ -64,20 +64,22 @@ data:
 
     def server_args(raw: str) -> list[str]:
         """ENGINE_ARGS as `basalt serve` takes them. Model Console reads the context window from --context and the
-        requests served at once from --parallel; the server calls the first one --max-context."""
-        out, slots = [], 1
-        args = shlex.split(raw)
-        for i, arg in enumerate(args):
+        requests served at once from --parallel; the server calls them --max-context and --max-running."""
+        renamed = {"--context": "--max-context", "--parallel": "--max-running"}
+        out = []
+        for arg in shlex.split(raw):
             flag, eq, value = arg.partition("=")
             if flag in MANAGED:
                 sys.exit(f"[basalt] {flag}: set by the app, not by ENGINE_ARGS")
-            if flag == "--parallel":
-                given = value if eq else args[i + 1] if i + 1 < len(args) else ""
-                slots = int(given) if given.isdigit() else slots
-            out.append("--max-context" + eq + value if flag == "--context" else arg)
-        if slots > 1 and "--slot-full-context" not in out:
-            out.append("--slot-full-context")      # every request keeps the window the card announces
-        if not any(a.partition("=")[0] == "--crash-resume" for a in out):
+            if flag == "--slot-full-context":
+                continue  # the engine refuses it: every slot reaches the whole --max-context
+            out.append(renamed.get(flag, flag) + eq + value)
+        flags = {arg.partition("=")[0] for arg in out}
+        if flags & {"--control-vector", "--control-vector-scaled"} and "--cvec-default" not in flags:
+            # Here and not in ENGINE_ARGS: Model Console keeps the arguments of the first install, and without this
+            # the engine applies a loaded vector to every request that does not mention it.
+            out += ["--cvec-default", "off"]
+        if "--crash-resume" not in flags:
             # an engine that dies mid-answer (the verifier's "timed out at layer" stall) is restarted and the answer
             # goes on after what was written, instead of ending the client's request with an error
             out += ["--crash-resume", "2"]

@@ -44,7 +44,7 @@ spec:
         # The refusal-projection vector ENGINE_ARGS loads. Pinned by revision and checked by SHA-256; an existing
         # file that matches is kept, so a restart does not need the network.
         - name: fetch-cvec
-          image: "docker.io/aamsellem/basalt:0.4.1-anaelith.1-cuda13"
+          image: "docker.io/aamsellem/basalt:0.9.0-anaelith.41-cuda13"
           imagePullPolicy: IfNotPresent
           command:
             - /opt/basalt/.venv/bin/python3
@@ -85,7 +85,7 @@ spec:
               name: data
       containers:
         - name: basalt
-          image: "docker.io/aamsellem/basalt:0.4.1-anaelith.1-cuda13"
+          image: "docker.io/aamsellem/basalt:0.9.0-anaelith.41-cuda13"
           imagePullPolicy: IfNotPresent
           command: ["/bin/bash", "/llm-init/wrappers/basalt.sh"]
           securityContext:
