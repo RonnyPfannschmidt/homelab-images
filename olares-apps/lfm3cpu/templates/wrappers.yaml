@@ -1,0 +1,44 @@
+# The engine's side of Model Console's hand-over. common.sh (waiting, engine
+# arguments, restarts, forwarding SIGTERM) comes from Model Console through the
+# shared run directory.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-init-wrappers
+  namespace: "{{ .Release.Namespace }}"
+data:
+  llamacpp.sh: |
+    #!/bin/sh
+    set -eu
+
+    ENGINE=llamacpp
+    waited=0
+    while [ ! -r "$WRAPPER_COMMON" ]; do
+        if [ "$waited" -ge "$WAIT_TIMEOUT" ]; then
+            printf '[wrapper] %s never appeared\n' "$WRAPPER_COMMON" >&2
+            exit 1
+        fi
+        printf '[wrapper] waiting for %s (elapsed=%ss)\n' "$WRAPPER_COMMON" "$waited"
+        sleep 5
+        waited=$((waited + 5))
+    done
+    . "$WRAPPER_COMMON"
+
+    wait_for_sentinel
+    wait_for_engine_args_handoff
+
+    run_llamacpp() {
+        load_engine_args_from_handoff
+        # Word-split on purpose: ENGINE_ARGS is one string of flags.
+        # shellcheck disable=SC2086
+        exec /app/llama-server \
+            --model "$(read_model_path)" \
+            --alias "$MODEL_NAME" \
+            --host 0.0.0.0 \
+            --port 8081 \
+            --metrics \
+            --jinja \
+            $ENGINE_ARGS
+    }
+
+    supervise_engine run_llamacpp

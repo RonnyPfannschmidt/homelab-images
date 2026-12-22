@@ -1,0 +1,26 @@
+# Replica levers. Olares drives them (the manifest's `workloadReplicas`), and
+# the CI harness zeroes them so a render test never starts a pod.
+workloads:
+  lfm3cpu:
+    replicaCount: 1
+  llminit:
+    replicaCount: 1
+
+# Olares fills these at install time.
+userspace:
+  appCache: ''
+  appCommon: ''
+domain:
+  lfm3cpu: ''
+
+# The same defaults as the manifest's `envs`; Router reads them there.
+# testing/test_charts_render.py holds the MODEL_* ones together.
+olaresEnv:
+  MODEL_SOURCE: 'hf://LiquidAI/LFM3-1.7B-GGUF --include LFM3-1.7B-Q4_K_M.gguf'
+  MODEL_NAME: 'LiquidAI/LFM3-1.7B-GGUF:Q4_K_M'
+  MODEL_MODE: chat
+  MODEL_SUPPORTS: 'thinking,tools'
+  ENGINE_ARGS: '-c 65536 -np 1 -t 8 -Cr 8-15 -tb 16 -Crb 8-23 --cpu-strict 1 --cache-ram 2048 --cache-disk /data/prompt-cache --cache-disk-max-size 4096 --sleep-idle-seconds 1800 --reasoning-budget 128 --temp 0.1 --top-k 50 --repeat-penalty 1.1'
+  LOG_LEVEL: info
+  HF_ENDPOINT: ''
+  HF_TOKEN: ''

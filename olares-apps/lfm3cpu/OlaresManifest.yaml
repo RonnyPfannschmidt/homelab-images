@@ -1,0 +1,138 @@
+olaresManifest.version: '0.12.0'
+olaresManifest.type: app
+apiVersion: 'v3'
+workloadReplicas:
+  lfm3cpu: 1
+  llminit: 1
+metadata:
+  name: lfm3cpu
+  icon: https://app.cdn.olares.com/appstore/llamacpp/icon2.png
+  description: A small chat model on the CPU, for when no big model is up
+  appid: lfm3cpu
+  title: LFM3 1.7B (CPU)
+  version: '0.1.1'
+  # "AI Agents" is what makes openwebui-sync add the app to Open WebUI.
+  categories:
+    - AI Agents
+    - LLM Chat
+entrances:
+  - name: lfm3cpu
+    port: 8090
+    host: download-svc
+    title: LFM3 1.7B (CPU)
+    icon: https://app.cdn.olares.com/appstore/llamacpp/icon2.png
+    openMethod: window
+    authLevel: internal
+# Router finds a model app through its shared entrance and nothing else.
+sharedEntrances:
+  - name: lfm3cpu
+    host: sharedentrances-api
+    port: 0
+    title: LFM3 1.7B (CPU)
+    icon: https://app.cdn.olares.com/appstore/llamacpp/icon2.png
+    authLevel: internal
+    invisible: true
+spec:
+  # Required by lint whenever options.shared is true.
+  onlyAdmin: true
+  versionName: b13597
+  upgradeDescription: |
+    v0.1.1: thinking capped at 128 tokens instead of 512, for faster steps.
+    v0.1.0: initial release, LFM3-1.7B Q4_K_M on llama.cpp b13597.
+  fullDescription: |
+    [LFM3-1.7B](https://huggingface.co/LiquidAI/LFM3-1.7B) on llama.cpp's CPU
+    build. It never uses the NVIDIA card, so it answers while a game or another
+    model has it. Meant for improving image prompts and other small text jobs.
+    Do not let it start or stop apps: in tests it ignored a running game.
+
+    Prompts are cached on disk (`--cache-disk`), so a long system prompt such
+    as Lares' is read once and survives a restart. The cache files hold the
+    prompts as plain tokens, in this app's cache directory. After 30 minutes
+    without a request the model leaves RAM; the next request loads it again.
+
+    `ENGINE_ARGS` pins the threads to CPUs 8 to 23, the E-cores of an Intel
+    Core Ultra 9 275HX. Change the ranges for another CPU.
+  developer: Liquid AI
+  submitter: ronnypfannschmidt
+  website: https://huggingface.co/LiquidAI/LFM3-1.7B
+  sourceCode: https://github.com/RonnyPfannschmidt/homelab-images/tree/main/olares-apps/lfm3cpu
+  locale:
+    - en-US
+  license:
+    - text: MIT (llama.cpp)
+      url: https://github.com/ggml-org/llama.cpp/blob/master/LICENSE
+    - text: LFM Open License v1.0 (model)
+      url: https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE
+  # Sums over the engine and Model Console; the chart validator checks them.
+  requiredCpu: 800m
+  limitedCpu: '18'
+  requiredMemory: 3500Mi
+  limitedMemory: 11Gi
+  requiredDisk: 2Gi
+  limitedDisk: 10Gi
+  supportArch:
+    - amd64
+permission:
+  appCache: true
+  appCommon: true
+options:
+  apiTimeout: 0
+  shared: true
+  LLMGatewaySupported: true
+  templateOnly: false
+  dependencies:
+    - name: olares
+      version: '>=1.12.7-0'
+      type: system
+envs:
+  - envName: MODEL_SOURCE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: 'hf://LiquidAI/LFM3-1.7B-GGUF --include LFM3-1.7B-Q4_K_M.gguf'
+    description: The file Model Console downloads.
+  - envName: MODEL_NAME
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: 'LiquidAI/LFM3-1.7B-GGUF:Q4_K_M'
+    description: The model's name in Router and on the API.
+  - envName: MODEL_MODE
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: chat
+  - envName: MODEL_SUPPORTS
+    required: true
+    type: string
+    editable: false
+    applyOnChange: false
+    default: 'thinking,tools'
+  - envName: ENGINE_ARGS
+    required: true
+    type: string
+    editable: true
+    applyOnChange: true
+    default: '-c 65536 -np 1 -t 8 -Cr 8-15 -tb 16 -Crb 8-23 --cpu-strict 1 --cache-ram 2048 --cache-disk /data/prompt-cache --cache-disk-max-size 4096 --sleep-idle-seconds 1800 --reasoning-budget 128 --temp 0.1 --top-k 50 --repeat-penalty 1.1'
+    description: >-
+      Options of llama-server. -Cr and -Crb are the CPUs that write and read;
+      --reasoning-budget caps the thinking, in tokens.
+  - envName: LOG_LEVEL
+    required: false
+    type: string
+    editable: true
+    applyOnChange: true
+    default: info
+  - envName: HF_ENDPOINT
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_SERVICE
+  - envName: HF_TOKEN
+    required: false
+    applyOnChange: true
+    valueFrom:
+      envName: OLARES_SYSTEM_HUGGINGFACE_TOKEN
