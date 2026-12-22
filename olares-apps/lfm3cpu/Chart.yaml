@@ -1,0 +1,6 @@
+apiVersion: v2
+appVersion: b13597
+description: LFM3 1.7B on the CPU with llama.cpp, for when no big model is up
+name: lfm3cpu
+type: application
+version: '0.1.1'
