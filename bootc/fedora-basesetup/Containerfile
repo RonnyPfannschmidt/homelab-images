@@ -7,7 +7,7 @@ FROM scratch AS lockfiles
 COPY bootc/fedora-basesetup/rpms.lock.yaml /rpms.lock.yaml
 COPY bootc/fedora-basesetup/install_lock.py /install_lock.py
 
-FROM quay.io/fedora/fedora-silverblue:44@sha256:f092916f372159feeccd91f8755cab1e5e869a245d4f7b00bf4cecd10c2a054a
+FROM quay.io/fedora/fedora-silverblue:44@sha256:d9a4ce0436cb7fd3a1e3d0dbf177643ba392f00e279201a0120fad2ab77a1dd5
 
 # rpm stamps a wall-clock INSTALLTIME and INSTALLTID into the rpmdb for every
 # package, and the rpmdb cannot be deleted - it is the one thing in this image
